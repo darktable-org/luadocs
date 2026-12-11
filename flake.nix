@@ -15,6 +15,7 @@
       pkgs.mkShell {
         packages = with pkgs; [
           hugo
+          dart-sass
           yarn
           rsync
           gitFull
