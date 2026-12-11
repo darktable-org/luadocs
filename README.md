@@ -24,23 +24,20 @@ If you already have the site cloned, but haven't included the submodule before:
 
 ### Hugo
 
-This site is built with the static site generator Hugo (*extended*).
-Currently v0.75.1 extended:
-```
-$ ./hugo version
-Hugo Static Site Generator v0.73.0/extended windows/amd64 BuildDate: unknown
-```
+This site is built with the static site generator Hugo, version 0.158.0 or newer.
 
 #### SASS
+
+The stylesheets are compiled with [Dart Sass](https://sass-lang.com/dart-sass/), which must be installed separately and available as `sass` in your `PATH`.
+Hugo releases since v0.170.0 no longer support LibSass.
 
 If cloning the repo fresh, remember to build the bootstrap assets locally:
 
 ```
-cd ./themes/hugo-darktable-docs-theme//assets/
-yarn install 
-cd ../../hugo-darktable-docs-pdf-theme/assets/
+cd ./themes/hugo-darktable-docs-theme/assets/
 yarn install
 ```
+
 Instead of `yarn install` you can use `npm install`.
 
 ### Updating

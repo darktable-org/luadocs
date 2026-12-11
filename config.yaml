@@ -1,5 +1,5 @@
 baseURL: https://darktable-org.github.io/luadocs/
-languageCode: en-us
+locale: en-us
 title: darktable Lua documentation
 theme:
   - hugo-darktable-docs-theme

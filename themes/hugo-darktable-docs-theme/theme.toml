@@ -8,7 +8,7 @@ description = ""
 homepage = "https://gitlab.com/pixlsus/hugo-darktable-docs-theme"
 tags = []
 features = []
-min_version = "0.41.0"
+min_version = "0.158.0"
 
 [author]
   name = "Mica Semrick"
