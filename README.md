@@ -35,10 +35,10 @@ If cloning the repo fresh, remember to build the bootstrap assets locally:
 
 ```
 cd ./themes/hugo-darktable-docs-theme/assets/
-yarn install
+npm ci --ignore-scripts
 ```
 
-Instead of `yarn install` you can use `npm install`.
+`npm ci` installs exactly the versions pinned in `package-lock.json`; `--ignore-scripts` prevents the packages from running install scripts, which none of them needs. Run it again whenever `package-lock.json` changes.
 
 ### Updating
 
@@ -56,8 +56,8 @@ git submodule update --init --recursive
 
 And finally make sure the assets are built:
 ```
-cd themes/hugo-bootstrap-bare/assets/
-yarn install (or alternatively `npm install`).
+cd themes/hugo-darktable-docs-theme/assets/
+npm ci --ignore-scripts
 ```
 This should get things up and running.
 

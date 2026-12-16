@@ -4,4 +4,5 @@ public-epub/*
 public-pdf/*
 .hugo_build.lock
 node_modules
-themes/hugo-darktable-docs-theme/assets/yarn.lock
+yarn.lock
+pnpm-lock.yaml
