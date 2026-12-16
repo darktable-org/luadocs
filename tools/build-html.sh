@@ -6,11 +6,12 @@ base_url="$1"
 PROJECT_ROOT="$(cd `dirname $0`/..; pwd)"
 cd "$PROJECT_ROOT"
 
-OUTPUT=html
 HUGO_DIR="$PROJECT_ROOT/public"
 HUGO_CONFIG="$PROJECT_ROOT/config.yaml"
 
-rm -r "$HUGO_DIR"
+#Difference to dtdocs: "rm -rf" instead of "rm -r", so a fresh clone without
+#public/ gives no error message.
+rm -rf "$HUGO_DIR"
 mkdir -p "$HUGO_DIR"
 
 #Difference to dtdocs: dtdocs reads the file disable-languages and passes it

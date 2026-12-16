@@ -12,15 +12,9 @@ Please see https://darktable-org.github.io/dtdocs/en/contributing/workflow/ for 
 
 ### Cloning
 
-The theme for the site uses https://gitlab.com/patdavid/hugo-bootstrap-bare as a git submodule.
-In order to clone this submodule along with the site you just need to add the flag `--recurse-submodules` to the clone command:
+The theme for the site is part of this repository (`themes/hugo-darktable-docs-theme`), so a normal clone is all you need:
 
-    git clone --recurse-submodules https://github.com/darktable-org/luadocs.git
-
-If you already have the site cloned, but haven't included the submodule before:
-
-    git submodule update --init --recursive
-
+    git clone https://github.com/darktable-org/luadocs.git
 
 ### Hugo
 
@@ -28,7 +22,7 @@ This site is built with the static site generator Hugo, version 0.158.0 or newer
 
 #### SASS
 
-The stylesheets are compiled with [Dart Sass](https://sass-lang.com/dart-sass/), which must be installed separately and available as `sass` in your `PATH`.
+The stylesheets are compiled with [Dart Sass](https://sass-lang.com/dart-sass/), which must be installed separately and available as `sass` or `dart-sass` in your `PATH`.
 Hugo releases since v0.170.0 no longer support LibSass.
 
 If cloning the repo fresh, remember to build the bootstrap assets locally:
@@ -42,25 +36,28 @@ npm ci --ignore-scripts
 
 ### Updating
 
-If you have the repo cloned but need to update things, it helps to make sure everything is up to date (since we are also using a submodule for the base theme).
-
-As normal, from the project root directory, update things like normal:
+From the project root directory, update things like normal:
 ```
 git pull
 ```
 
-Double check that the submodule is being updated as well:
-```
-git submodule update --init --recursive
-```
-
-And finally make sure the assets are built:
+And make sure the assets are built:
 ```
 cd themes/hugo-darktable-docs-theme/assets/
 npm ci --ignore-scripts
 ```
 This should get things up and running.
 
+
+### Deployment image
+
+docs.darktable.org/lua/ is built with `./tools/build-all.sh` inside the container image `registry.opensuse.org/home/darix/apps/containers/hugo:latest`. The GitHub workflows use the same image. It is the reference environment.
+
+To run the complete build using said container with podman locally:
+
+```
+podman run --rm --user root -v "$PWD":/luadocs:Z -w /luadocs registry.opensuse.org/home/darix/apps/containers/hugo:latest ./tools/build-all.sh
+```
 
 ### Building
 
@@ -78,10 +75,10 @@ The site should then be available at http://localhost:1313/luadocs/
 
 ## Production Website
 
-Run the `hugo` command:
+Run the build script, optionally with the base URL of the deployment:
 
 ```
-hugo
+./tools/build-all.sh https://darktable-org.github.io/luadocs/
 ```
 
-The static files are now available to deploy to a webhost in the `public` directory. This is currently performed automatically when new changes are pushed to the master branch, via github Actions.
+It installs the theme assets, builds the site and writes it to the `public` directory. On every push to the master branch a GitHub Action runs it in the deployment image, checks the links within the built site and publishes it to https://darktable-org.github.io/luadocs/. Pull requests run the same build and link check.
