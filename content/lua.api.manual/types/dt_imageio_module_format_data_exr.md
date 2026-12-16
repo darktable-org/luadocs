@@ -12,7 +12,7 @@ Type object describing parameters to export to exr.
 
 Attributes:
 
-* [parent](../attributes#parent) : [types.dt_imageio_module_format_t](t../ypes/dt_imageio_module_format_t)
+* [parent](../attributes#parent) : [types.dt_imageio_module_format_t](../types/dt_imageio_module_format_t)
 
 # dt_imageio_module_format_data_exr.compression
 

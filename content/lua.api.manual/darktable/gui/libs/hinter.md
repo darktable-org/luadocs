@@ -10,5 +10,5 @@ The small line of text at the top of the UI showing the number of selected image
 
 Attributes:
 * [has_tostring](../../../Attributes#has_tostring)
-* [parent](../Attributes#parent) : [types.dt_lua_lib_t](../../../types/dt_lua_lib_t)
+* [parent](../../../Attributes#parent) : [types.dt_lua_lib_t](../../../types/dt_lua_lib_t)
 

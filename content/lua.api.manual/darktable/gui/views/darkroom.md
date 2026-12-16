@@ -8,8 +8,8 @@ author: "people"
 The darkroom view
 
 Attributes:
-* [has_tostring](../Attributes#has_tostring)
-* [parent](../Attributes#parent) : [types.dt_lua_view_t](../../types/dt_lua_view_t)
+* [has_tostring](../../../Attributes#has_tostring)
+* [parent](../../../Attributes#parent) : [types.dt_lua_view_t](../../../types/dt_lua_view_t)
 
 ## darktable.gui.views.darkroom.display_image
 

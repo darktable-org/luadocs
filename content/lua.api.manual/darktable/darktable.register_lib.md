@@ -25,8 +25,8 @@ Register a new lib object. A lib is a graphical element of darktable's user inte
 * **name** - _string_ - A user-visible name for your library
 * **expandable** - _boolean_ - whether this lib should be expandable or not
 * **resettable** - _boolean_ - whether this lib has a reset button or not
-* **containers** - _table of [types.dt_lua_view_t](../../types/dt_lua_view_t) => \[ [types.dt_ui_container_t](types.dt_ui_container_t), int \]_ - A table associating to each view containing the lib the corresponding container and position.
-* **widget** - _[types.lua_widget](../../types/lua_widget_)_ - The widget to display in the lib
+* **containers** - _table of [types.dt_lua_view_t](../../types/dt_lua_view_t) => \[ [types.dt_ui_container_t](../../types/dt_ui_container_t), int \]_ - A table associating to each view containing the lib the corresponding container and position.
+* **widget** - _[types.lua_widget](../../types/lua_widget)_ - The widget to display in the lib
 * **view_enter** - _[function](#view_enter)_ - A callback called when a view displaying the lib is entered.
 * **view_leave** - _[function](#view_leave)_ - A callback called when leaving a view displaying the lib.
 
@@ -42,9 +42,9 @@ self:function(
 
 A callback called when a view displaying the lib is entered
 
-* **self** - _[types.dt_lua_lib_t](types.dt_lua_lib_t)_ - The lib on which the callback is called
-* **old_view** - _[types.dt_lua_lib_t](types.dt_lua_lib_t)_ - The view that we are leaving
-* **new_view** - _[types.dt_lua_lib_t](types.dt_lua_lib_t)_ - The view that we are entering
+* **self** - _[types.dt_lua_lib_t](../../types/dt_lua_lib_t)_ - The lib on which the callback is called
+* **old_view** - _[types.dt_lua_lib_t](../../types/dt_lua_lib_t)_ - The view that we are leaving
+* **new_view** - _[types.dt_lua_lib_t](../../types/dt_lua_lib_t)_ - The view that we are entering
 
 # view_leave
 
@@ -57,6 +57,6 @@ self:function(
 
 A callback called when leaving a view displaying the lib
 
-* **self** - _[types.dt_lua_lib_t](types.dt_lua_lib_t)_ - The lib on which the callback is called
-* **old_view** - _[types.dt_lua_lib_t](types.dt_lua_lib_t)_ - The view that we are leaving
-* **new_view** - _[types.dt_lua_lib_t](types.dt_lua_lib_t)_ - The view that we are entering
+* **self** - _[types.dt_lua_lib_t](../../types/dt_lua_lib_t)_ - The lib on which the callback is called
+* **old_view** - _[types.dt_lua_lib_t](../../types/dt_lua_lib_t)_ - The view that we are leaving
+* **new_view** - _[types.dt_lua_lib_t](../../types/dt_lua_lib_t)_ - The view that we are entering

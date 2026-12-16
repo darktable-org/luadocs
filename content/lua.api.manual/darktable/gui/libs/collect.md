@@ -10,7 +10,7 @@ The collection UI element that allows to filter images by collection
 
 Attributes:
 * [has_tostring](../../../Attributes#has_tostring)
-* [parent](../Attributes#parent) : [types.dt_lua_lib_t](../../../types/dt_lua_lib_t)
+* [parent](../../../Attributes#parent) : [types.dt_lua_lib_t](../../../types/dt_lua_lib_t)
 
 ## darktable.gui.libs.collect.filter
 

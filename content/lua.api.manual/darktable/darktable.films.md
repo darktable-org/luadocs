@@ -24,7 +24,7 @@ function(
 
 Creates a new empty film
 
-see [darktable.database.import](../darktable/database#import) to import a directory with all its images and to add images
+see [darktable.database.import](../darktable.database#darktabledatabaseimport) to import a directory with all its images and to add images
 to a film
 
 * **directory** - _string_ - The directory that the new film will represent. The directory must exist

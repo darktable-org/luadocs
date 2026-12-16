@@ -74,7 +74,7 @@ Attributes:
 
 * [write](../Attributes#write)
 
-* **widget** - _[types.lua_widget](../types.lua_widget)_ - The widget that triggered the callback
+* **widget** - _[types.lua_widget](../types/lua_widget)_ - The widget that triggered the callback
 
 # lua_widget.As a function
 
@@ -97,5 +97,5 @@ local widget = dt.new_widget("button"){
 ```
 
 * **attributes** - _table_ - A table of attributes => value to set
-* **return** - _[types.lua_widget](../types.lua_widget)_ - The object called itself, to allow chaining
+* **return** - _[types.lua_widget](../types/lua_widget)_ - The object called itself, to allow chaining
 
