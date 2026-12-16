@@ -10,7 +10,7 @@ The navigation and zoom level UI in lighttable
 
 Attributes:
 * [has_tostring](../../../Attributes#has_tostring)
-* [parent](../Attributes#parent) : [types.dt_lua_lib_t](../../../types/dt_lua_lib_t)
+* [parent](../../../Attributes#parent) : [types.dt_lua_lib_t](../../../types/dt_lua_lib_t)
 
 ## darktable.gui.libs.lighttable_mode.layout
 

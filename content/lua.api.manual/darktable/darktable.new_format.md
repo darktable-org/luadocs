@@ -29,4 +29,4 @@ Creates a new format object to export images
   * webp
   * xcf
 
-* **return** - _[types.dt_imageio_module_format_t](types.dt_imageio_module_format_t)_ - The newly created object. Exact type depends on the type passed
+* **return** - _[types.dt_imageio_module_format_t](../../types/dt_imageio_module_format_t)_ - The newly created object. Exact type depends on the type passed

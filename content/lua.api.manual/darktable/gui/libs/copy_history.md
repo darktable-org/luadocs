@@ -10,5 +10,5 @@ The UI element that manipulates history
 
 Attributes:
 * [has_tostring](../../../Attributes#has_tostring)
-* [parent](../Attributes#parent) : [types.dt_lua_lib_t](../../../types/dt_lua_lib_t)
+* [parent](../../../Attributes#parent) : [types.dt_lua_lib_t](../../../types/dt_lua_lib_t)
 

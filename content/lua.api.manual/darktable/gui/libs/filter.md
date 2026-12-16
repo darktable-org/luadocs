@@ -10,7 +10,7 @@ The image-filter menus at the top of the UI
 
 Attributes:
 * [has_tostring](../../../Attributes#has_tostring)
-* [parent](../Attributes#parent) : [types.dt_lua_lib_t](../../../types/dt_lua_lib_t)
+* [parent](../../../Attributes#parent) : [types.dt_lua_lib_t](../../../types/dt_lua_lib_t)
 
 ## darktable.gui.libs.filter.sort
 

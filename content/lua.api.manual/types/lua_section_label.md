@@ -13,7 +13,7 @@ A section label
 Attributes:
 
 * [has_tostring](../Attributes#has_tostring)
-* [parent](../Attributes#paren) : [types.lua_widget](../types/lua_widget)
+* [parent](../Attributes#parent) : [types.lua_widget](../types/lua_widget)
 
 # lua_section_label.\_\_call
 see [types.lua_widget.As a function](../types/lua_widget#lua_widgetas-a-function)

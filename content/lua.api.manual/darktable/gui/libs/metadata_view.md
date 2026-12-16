@@ -10,7 +10,7 @@ The widget displaying metadata about the current image
 
 Attributes:
 * [has_tostring](../../../Attributes#has_tostring)
-* [parent](../Attributes#parent) : [types.dt_lua_lib_t](../../../types/dt_lua_lib_t)
+* [parent](../../../Attributes#parent) : [types.dt_lua_lib_t](../../../types/dt_lua_lib_t)
 
 ## darktable.gui.libs.metadata_view.register_info
 
@@ -47,5 +47,5 @@ function(
 
 Remove the named field from the image information module and it's associated callback
 
-* **name** - _string_ - The name of the field, created by [darktable.gui.libs.metadata_view.register_info](#darktable.gui.libs.metadata_view.register_info), to remove
+* **name** - _string_ - The name of the field, created by [darktable.gui.libs.metadata_view.register_info](#darktableguilibsmetadata_viewregister_info), to remove
 

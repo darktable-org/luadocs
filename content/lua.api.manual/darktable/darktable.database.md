@@ -55,7 +55,7 @@ Imports new images into the database.
 
 * **location** - _string_ - The filename or directory to import images from. NOTE: If the images are set to be
 imported recursively in preferences only the toplevel film is returned \(the one whose
-path was given as a parameter\). NOTE 2: If the parameter is a directory the call is nonblocking; the film object will not have the newly imported images yet. Use a [post-import-film](..//../events/post-imort-film) filtering on that film to react when images are actually imported.
+path was given as a parameter\). NOTE 2: If the parameter is a directory the call is nonblocking; the film object will not have the newly imported images yet. Use a [post-import-film](../../events/post-import-film) filtering on that film to react when images are actually imported.
 * **return** - _[types.dt_lua_image_t](../../types/dt_lua_image_t)_ - The created image if an image is imported or the toplevel film object if a film was
 imported.
 
@@ -116,4 +116,4 @@ current film.
 * **return** - _[types.dt_lua_image_t](../../types/dt_lua_image_t)_ - The new image
 
 # darktable.database.delete
-see [types.dt_lua_image_t.delete](../../types/dt_lua_image_t.delete)
+see [types.dt_lua_image_t.delete](../../types/dt_lua_image_t#dt_lua_image_tdelete)

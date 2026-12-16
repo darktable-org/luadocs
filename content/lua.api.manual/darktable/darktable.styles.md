@@ -41,7 +41,7 @@ function(
 
 Deletes an existing style.
 
-* **style** - _[types.dt_style_t](types.dt_style_t)_ - the style to delete
+* **style** - _[types.dt_style_t](../../types/dt_style_t)_ - the style to delete
 
 # darktable.styles.duplicate
 

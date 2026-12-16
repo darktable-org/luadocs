@@ -1,0 +1,12 @@
+name: Pull Request tests
+
+on:
+  pull_request:
+  workflow_dispatch:  # allows manual triggering from the Actions UI
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-check:
+    uses: ./.github/workflows/build-and-check.yml

@@ -1,0 +1,105 @@
+name: build and check
+
+# Builds the site and checks its links. Called by pr-tests.yml and
+# gh-pages.yml.
+#
+# docs.darktable.org/lua/ is built on the darktable server with
+# tools/build-all.sh inside
+# registry.opensuse.org/home/darix/apps/containers/hugo:latest, so the build
+# here runs in the same image.
+#
+# This workflow follows build-and-check.yml of dtdocs (darktable-org/dtdocs).
+# The differences are marked with "Difference to dtdocs".
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  # GitHub Pages preview
+  BASE_URL: https://darktable-org.github.io/luadocs/
+  # Difference to dtdocs: no PDF_JOBS, there are no PDFs to render.
+
+jobs:
+  build:
+    name: build in deployment image
+    runs-on: ubuntu-latest
+    container:
+      image: registry.opensuse.org/home/darix/apps/containers/hugo:latest
+      # the image runs as user "hugo"; GitHub container jobs need root
+      options: --user root
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Mark workspace as safe for git
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      # Difference to dtdocs: node and npm instead of po4a and weasyprint,
+      # which are not used here.
+      - name: Tool versions
+        run: |
+          hugo version
+          node --version
+          npm --version
+
+      - name: Build site
+        run: ./tools/build-all.sh "$BASE_URL"
+
+      # The build scripts do not stop on errors (no "set -e"), so check the
+      # result.
+      # Difference to dtdocs: dtdocs checks HTML, EPUB and PDF for every
+      # language under public/<lang>/. Here there is one language, built
+      # directly into public/, and no EPUB or PDF.
+      - name: Check that the site was built
+        if: ${{ !cancelled() }}
+        run: |
+          if [ ! -s public/index.html ]; then
+            echo "::error::public/index.html is missing, the HTML build failed"
+            exit 1
+          fi
+          pages=$(find public -name '*.html' | wc -l)
+          echo "$pages HTML files built."
+          echo "# Build output" >> "$GITHUB_STEP_SUMMARY"
+          echo >> "$GITHUB_STEP_SUMMARY"
+          echo "$pages HTML files built." >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: public/
+          retention-days: 3
+
+  links:
+    name: check links
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      # The site is built for .../luadocs/, so its root-relative links look
+      # like /luadocs/... Placing it in site/luadocs/ lets lychee resolve them
+      # with --root-dir.
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: site/luadocs
+
+      # Offline: only links inside the built site, no requests to other sites.
+      # Difference to dtdocs: no --exclude '/usermanual/' (there is no version
+      # switcher) and no --exclude-path for 404 pages (there are none), and no
+      # second, report-only step for translations.
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          lycheeVersion: v0.24.2
+          output: lychee/links.md
+          args: >-
+            --offline
+            --include-fragments
+            --index-files index.html
+            --root-dir ${{ github.workspace }}/site
+            --no-progress
+            'site/luadocs/**/*.html'

@@ -10,7 +10,7 @@ The map view
 
 Attributes:
 * [has_tostring](../../../Attributes#has_tostring)
-* [parent](../Attributes#paren) : [types.dt_lua_view_t](../../../types/dt_lua_view_t)
+* [parent](../../../Attributes#parent) : [types.dt_lua_view_t](../../../types/dt_lua_view_t)
 
 ## darktable.gui.views.map.latitude
 

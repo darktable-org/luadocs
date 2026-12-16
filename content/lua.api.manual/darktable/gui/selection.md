@@ -14,7 +14,7 @@ function(
 
 Get or change the set of selected images.
 
-Attributes: [implicit_yield](../Attributes#implicit_yield)
+Attributes: [implicit_yield](../../Attributes#implicit_yield)
 
 * **\[selection\]** - _table of [types.dt_lua_image_t](../../types/dt_lua_image_t)_ - A table of images which will define the selected images. If this parameter is not given
 the selection will be untouched. If an empty table is given the selection will be emptied.
