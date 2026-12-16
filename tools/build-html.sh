@@ -13,12 +13,12 @@ HUGO_CONFIG="$PROJECT_ROOT/config.yaml"
 rm -r "$HUGO_DIR"
 mkdir -p "$HUGO_DIR"
 
-#get list of disabled languages
-disabled_languages=$(cat "$PROJECT_ROOT/disable-languages")
-
+#Difference to dtdocs: dtdocs reads the file disable-languages and passes it
+#to Hugo as HUGO_DISABLELANGUAGES. The Lua documentation has only English,
+#so there is nothing to disable.
 if [ -z "$base_url" ]
 then
-   env HUGO_DISABLELANGUAGES="$disabled_languages " hugo --config "$HUGO_CONFIG" -d "$HUGO_DIR"
+   hugo --config "$HUGO_CONFIG" -d "$HUGO_DIR"
 else
-   env HUGO_DISABLELANGUAGES="$disabled_languages " hugo --config "$HUGO_CONFIG" -d "$HUGO_DIR" -b "$base_url"
+   hugo --config "$HUGO_CONFIG" -d "$HUGO_DIR" -b "$base_url"
 fi

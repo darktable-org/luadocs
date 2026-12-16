@@ -9,9 +9,6 @@ cd "$PROJECT_ROOT"
 #install theme assets (bootstrap, jquery, ...) exactly as pinned in package-lock.json
 (cd themes/hugo-darktable-docs-theme/assets && npm ci --ignore-scripts --no-audit --no-fund)
 
-#generate translated files
-./tools/generate-translations.sh --no-update
-
 #build html site
 ./tools/build-html.sh "$base_url"
 
