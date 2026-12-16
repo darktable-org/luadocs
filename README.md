@@ -1,6 +1,6 @@
 # darktable Lua Documentation
 
-This is the user documentation for the [darktable](https://darktable.org) [Lua](https://lua.org) extensions. The content is authored in markdown and rendered to HTML using [Hugo](https://gohugo.io) and to PDF and ePub using the [DITA Open Toolkit](https://dita-ot.org).
+This is the user documentation for the [darktable](https://darktable.org) [Lua](https://lua.org) extensions. The content is authored in markdown and rendered to HTML using [Hugo](https://gohugo.io).
 
 The documentation is primarily hosted at https://docs.darktable.org/lua/stable/. The current auto-built version of the website can be found at https://darktable-org.github.io/luadocs/.
 
@@ -64,7 +64,7 @@ This should get things up and running.
 
 ### Building
 
-You can build the HTML website locally, the production site to deploy to hosting, or the PDF.
+You can build the HTML website locally or the production site to deploy to hosting.
 
 ## Local Website
 
@@ -85,16 +85,3 @@ hugo
 ```
 
 The static files are now available to deploy to a webhost in the `public` directory. This is currently performed automatically when new changes are pushed to the master branch, via github Actions.
-
-## PDF
-
-Ensure you have the [`weasyprint`](https://weasyprint.org) application installed; this will transform the generated HTML to PDF.
-
-```
-mkdir -p public
-hugo server --disableFastRender --config config-pdf.yaml
-weasyprint http://localhost:1313/luadocs/index.html public/darktable_lua_documentation.pdf
-pkill hugo
-```
-
-The PDF is available in the `public` directory.
