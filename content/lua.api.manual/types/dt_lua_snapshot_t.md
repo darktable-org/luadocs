@@ -30,6 +30,15 @@ function on the active snapshot
 
 * **self** - _[types.dt_lua_snapshot_t](../types/dt_lua_snapshot_t)_ - The snapshot to activate
 
+# dt_lua_snapshot_t:remove
+```
+self:function(
+)
+```
+Removes this snapshot. 
+
+* **self** - _[types.dt_lua_snapshot_t](../types/dt_lua_snapshot_t)_ - The snapshot to remove
+
 # dt_lua_snapshot_t.name
 
 `string`

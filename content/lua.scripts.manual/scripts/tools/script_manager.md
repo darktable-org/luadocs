@@ -29,10 +29,6 @@ the button to start it and vice versa.
 
 * installed scripts can be updated from the install/update action.  This includes extra repositories that have been installed.
 
-* the lua scripts can be disabled if desired from the install/update action.  
-
-* script_manager is automatically installed and enabled when the lua scripts are installed by the darktable scripts_installer.
-
 ## Usage
 
 * start/stop scripts - 
@@ -46,9 +42,6 @@ and _tools_ containing tools for managing the lua scripts.
   * update - select the scripts to update from the _scripts to update_ dropdown.  Click the _update scripts_ button to do the update.
   * install - additional script repositories can be added to your lua scripts.  To add another repository fill in the _URL to download additional scripts from_ and then fill in the _new category to place scripts in_. Click the _install additional scripts_ button and the category \(directory\) is created and a git clone is performed to retrieve the git repository.  EXAMPLE: fill in _URL to download additional scripts from_ with https://github.com/wpferguson/extra-dt-lua-scripts.git and the _new category to place scripts in_ with wpferguson.  Click the button to install the scripts.  The scripts are retrieved and added to the user interface and the window changes to the newly installed script category.
 
-  * disable scripts - the lua scripts are installed by the darktable scripts installer.  If you install them and later decide you no longer want them cluttering up your user interface, this option can disable them and stop them from starting.  Once they are disabled, the way to enable them again is to rename a file using the terminal and command line.  To disable the scritps first click the checkbox to enable the _Disable Scripts_ button.  This is to prevent accidentally disabling the lua scripts.  Once the _Disable Scripts_ button is active, click it to disable the scripts.  When the button is clicked, the luarc file is renamed to luarc.disabled which results in the scripts not starting the next time darktable starts.
-
-
 ## Additional Software Required
 
 git - [git-scm.com](https://git-scm.com/) - git is used to install and update the scripts.  script_manager will still run if git is not installed or accessible, but installing and updating scripts will not be possible.
@@ -56,9 +49,7 @@ git - [git-scm.com](https://git-scm.com/) - git is used to install and update th
 
 ## Limitations
 
-* There isn't currently a way to stop an executing script and remove it from the interface, so when a script is stopped the script preference is set to not start the next time darktable starts.
-
-* If the scripts are disabled by choice the only way to enable them is by renaming the file luarc.disabled to luarc.  Then file is located in the user's darktable configuration directory, $HOME/.config/darktable on linux and macos and %LOCALAPPDATA%\\darktable on windows.
+* There isn't currently a way to stop a library script and remove it from the interface, so wheen a library script is stopped it is hidden and the script preference is set to not start the next time darktable starts.
 
 ## Author
 
