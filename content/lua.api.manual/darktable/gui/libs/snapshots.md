@@ -44,7 +44,7 @@ function(
 Take a snapshot of the current image and add it to the UI.
 The snapshot file will be generated at the next redraw of the main window
 
-darktable.gui.libs.snapshots.take_snapshot() does not check if the maximum number of snapshots has been taken, therefore
+darktable.gui.libs.snapshots.take_snapshot\(\) does not check if the maximum number of snapshots has been taken, therefore
 a check should be perfomed to ensure there is room for another snapshot
 
 ```Lua
