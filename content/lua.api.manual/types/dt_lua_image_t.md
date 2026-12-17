@@ -569,3 +569,32 @@ self.function(
 * To generate a single size mipmap image set start_size and end_size to the same value
 * When different min_size and max_size sizes are specified, every size mipmap from min_size to max_size is generated.
 * When looping over a set of images and generating just one size, check for directories on the first image only.
+
+# dt_lua_image_t:get_metadata
+```
+self.function(
+  script_name : string
+  field_name : string
+) : string
+```
+* **self** - _[types.dt_lua_image_t](../types/dt_lua_image_t)_ - The image to get the metadata from.
+* **script_name** - _string_ - name of the script that wrote the metadata
+* **field_name** - _string_ - name of the field storing the metadata
+* **return** - _string_ - the stored value
+
+**NOTE:**
+
+If field_name is unique then the metadata value is available as dt_lua_image_t.field_name
+
+# dt_lua_image_t:set_metadata
+```
+self.function(
+  script_name : string
+  field_name : string
+  value : string
+)
+```
+* **self** - _[types.dt_lua_image_t](../types/dt_lua_image_t)_ - The image to get the metadata from.
+* **script_name** - _string_ - name of the script writing the metadata
+* **field_name** - _string_ - field name of the metadata
+* **value** - _string_ - the content of the metadata
