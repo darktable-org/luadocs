@@ -1,0 +1,6 @@
+# Versions offered in the version switcher (partials/switcher-version.html).
+#
+# "path" is the version segment under /lua/; "label" is the text shown in the
+# menu. Order is kept as written.
+- { label: "Development (Master)", path: "development" }
+- { label: "Stable", path: "stable" }

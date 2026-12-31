@@ -5,14 +5,31 @@ theme:
   - hugo-darktable-docs-theme
 markup:
   highlight:
-    style: algol_nu
+    # CSS classes instead of inline colors: the theme colors highlighted code
+    # with its own tokens (assets/css/syntax.css)
+    noClasses: false
+  tableOfContents:
+    endLevel: 3
+    ordered: false
+    startLevel: 1
+  goldmark:
+    parser:
+      autoDefinitionTermID: true
 outputs:
   home:
     - HTML
     - RSS
     - JSON
-module:
-  mounts:
-    - source: ./themes//hugo-darktable-docs-theme/assets/node_modules/fork-awesome/fonts
-      target: static/fonts
-
+# Everything that sets this site apart from the darktable user manual, which uses
+# the same theme (themes/hugo-darktable-docs-theme/README.md)
+params:
+  logos:
+    - images/darktable.svg
+    - images/lua.svg
+  # shades of blue in even steps: from a muted dark one, which is not too garish in
+  # the dark theme, to a light one that is still visible on the grey of the chapters
+  colors: ["#26437f", "#2a5294", "#2e62a9", "#3272be", "#3681d3", "#3b91e7"]
+  versionsPath: /lua/
+  pdf: false
+  # Base URL for the "edit this page" link
+  editURL: https://github.com/darktable-org/luadocs/edit/master/content/

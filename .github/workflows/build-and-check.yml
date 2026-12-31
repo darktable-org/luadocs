@@ -39,13 +39,9 @@ jobs:
       - name: Mark workspace as safe for git
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
-      # Difference to dtdocs: node and npm instead of po4a and weasyprint,
-      # which are not used here.
+      # Difference to dtdocs: no po4a and weasyprint, which are not used here.
       - name: Tool versions
-        run: |
-          hugo version
-          node --version
-          npm --version
+        run: hugo version
 
       - name: Build site
         run: ./tools/build-all.sh "$BASE_URL"
@@ -88,9 +84,9 @@ jobs:
           path: site/luadocs
 
       # Offline: only links inside the built site, no requests to other sites.
-      # Difference to dtdocs: no --exclude '/usermanual/' (there is no version
-      # switcher) and no --exclude-path for 404 pages (there are none), and no
-      # second, report-only step for translations.
+      # Excluded: the version switcher (/lua/<version>/...) points to the other
+      # deployments on docs.darktable.org, and the 404 page.
+      # Difference to dtdocs: no second, report-only step for translations.
       - name: Check links
         uses: lycheeverse/lychee-action@v2
         with:
@@ -101,5 +97,7 @@ jobs:
             --include-fragments
             --index-files index.html
             --root-dir ${{ github.workspace }}/site
+            --exclude '/lua/(development|stable)/'
+            --exclude-path '/404\.html$'
             --no-progress
             'site/luadocs/**/*.html'

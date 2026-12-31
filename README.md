@@ -20,19 +20,17 @@ The theme for the site is part of this repository (`themes/hugo-darktable-docs-t
 
 This site is built with the static site generator Hugo, version 0.158.0 or newer.
 
-#### SASS
+No other tools are needed: Hugo itself bundles the theme's CSS and JavaScript.
 
-The stylesheets are compiled with [Dart Sass](https://sass-lang.com/dart-sass/), which must be installed separately and available as `sass` or `dart-sass` in your `PATH`.
-Hugo releases since v0.170.0 no longer support LibSass.
+### Theme
 
-If cloning the repo fresh, remember to build the bootstrap assets locally:
+The theme is the one of the user manual ([dtdocs](https://github.com/darktable-org/dtdocs)), and its folder is an exact copy. Change the theme in dtdocs only, then copy it from a clone of dtdocs next to this repository:
 
 ```
-cd ./themes/hugo-darktable-docs-theme/assets/
-npm ci --ignore-scripts
+./tools/sync-theme.sh ../dtdocs
 ```
 
-`npm ci` installs exactly the versions pinned in `package-lock.json`; `--ignore-scripts` prevents the packages from running install scripts, which none of them needs. Run it again whenever `package-lock.json` changes.
+What sets this site apart (logos, colors, version path, no PDF) is configured under `params` in `config.yaml`, see the [README of the theme](themes/hugo-darktable-docs-theme/README.md). The logos are part of the theme; the terms of the Lua logo are in the [README next to them](themes/hugo-darktable-docs-theme/assets/images/README.md).
 
 ### Updating
 
@@ -41,11 +39,6 @@ From the project root directory, update things like normal:
 git pull
 ```
 
-And make sure the assets are built:
-```
-cd themes/hugo-darktable-docs-theme/assets/
-npm ci --ignore-scripts
-```
 This should get things up and running.
 
 
@@ -81,4 +74,4 @@ Run the build script, optionally with the base URL of the deployment:
 ./tools/build-all.sh https://darktable-org.github.io/luadocs/
 ```
 
-It installs the theme assets, builds the site and writes it to the `public` directory. On every push to the master branch a GitHub Action runs it in the deployment image, checks the links within the built site and publishes it to https://darktable-org.github.io/luadocs/. Pull requests run the same build and link check.
+It builds the site and writes it to the `public` directory. On every push to the master branch a GitHub Action runs it in the deployment image, checks the links within the built site and publishes it to https://darktable-org.github.io/luadocs/. Pull requests run the same build and link check.
