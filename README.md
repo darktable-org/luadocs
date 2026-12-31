@@ -30,7 +30,7 @@ The theme is the one of the user manual ([dtdocs](https://github.com/darktable-o
 ./tools/sync-theme.sh ../dtdocs
 ```
 
-What sets this site apart (logos, colors, version path, no PDF) is configured under `params` in `config.yaml`, see the [README of the theme](themes/hugo-darktable-docs-theme/README.md). The logos are part of the theme; the terms of the Lua logo are in the [README next to them](themes/hugo-darktable-docs-theme/assets/images/README.md).
+What sets this site apart (logos, colors, version path, no PDF) is configured under `params` in `config.yaml`, see the [README of the theme](themes/hugo-darktable-docs-theme/README.md). The logos in the header are part of the theme, those on the home page are in `content/` (`*.dark.*` is the version for the dark theme); the terms of the Lua logo are in the [README next to them](themes/hugo-darktable-docs-theme/assets/images/README.md).
 
 ### Updating
 
