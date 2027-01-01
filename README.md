@@ -16,38 +16,19 @@ The theme for the site is part of this repository (`themes/hugo-darktable-docs-t
 
     git clone https://github.com/darktable-org/luadocs.git
 
-### Hugo
-
-This site is built with the static site generator Hugo, version 0.158.0 or newer.
-
-#### SASS
-
-The stylesheets are compiled with [Dart Sass](https://sass-lang.com/dart-sass/), which must be installed separately and available as `sass` or `dart-sass` in your `PATH`.
-Hugo releases since v0.170.0 no longer support LibSass.
-
-If cloning the repo fresh, remember to build the bootstrap assets locally:
-
-```
-cd ./themes/hugo-darktable-docs-theme/assets/
-npm ci --ignore-scripts
-```
-
-`npm ci` installs exactly the versions pinned in `package-lock.json`; `--ignore-scripts` prevents the packages from running install scripts, which none of them needs. Run it again whenever `package-lock.json` changes.
-
 ### Updating
 
-From the project root directory, update things like normal:
+From the project root:
+
 ```
 git pull
 ```
 
-And make sure the assets are built:
-```
-cd themes/hugo-darktable-docs-theme/assets/
-npm ci --ignore-scripts
-```
-This should get things up and running.
+## Building
 
+This site is built with the static site generator [Hugo](https://github.com/gohugoio/hugo) (version 0.158 or newer). No other tools are needed: Hugo itself bundles the theme's CSS and JavaScript.
+
+You can use a prebuilt binary of the latest version for your system. A detailed guide for installation of the prebuilt binaries is given in the [Hugo installation documentation](https://gohugo.io/installation/).
 
 ### Deployment image
 
@@ -59,11 +40,7 @@ To run the complete build using said container with podman locally:
 podman run --rm --user root -v "$PWD":/luadocs:Z -w /luadocs registry.opensuse.org/home/darix/apps/containers/hugo:latest ./tools/build-all.sh
 ```
 
-### Building
-
-You can build the HTML website locally or the production site to deploy to hosting.
-
-## Local Website
+### Local Website for development
 
 Building the site to test locally can be done from the root of the repo.
 
@@ -71,14 +48,32 @@ Building the site to test locally can be done from the root of the repo.
 hugo server -D --disableFastRender
 ```
 
-The site should then be available at http://localhost:1313/luadocs/
+This makes the site available at http://localhost:1313/lua/development/ (you can see the URL in the output of the `hugo server` command).
 
-## Production Website
+### Production Website
 
-Run the build script, optionally with the base URL of the deployment:
+Run the build script to generate the HTML output files:
 
 ```
-./tools/build-all.sh https://darktable-org.github.io/luadocs/
+./tools/build-all.sh
 ```
 
-It installs the theme assets, builds the site and writes it to the `public` directory. On every push to the master branch a GitHub Action runs it in the deployment image, checks the links within the built site and publishes it to https://darktable-org.github.io/luadocs/. Pull requests run the same build and link check.
+The static files are now available to deploy to a webhost in the `public` directory. They are built for the `baseURL` in `config.yaml`, https://docs.darktable.org/lua/development/. For another address, pass its URL to the script:
+
+```
+./tools/build-all.sh https://docs.darktable.org/lua/stable/
+```
+
+### Theme
+
+The theme is the one of the user manual ([dtdocs](https://github.com/darktable-org/dtdocs)), and its folder is an exact copy. Change the theme in dtdocs only, then copy it from a clone of dtdocs next to this repository:
+
+```
+./tools/sync-theme.sh ../dtdocs
+```
+
+What sets this site apart (logos, colors, version path, no PDF) is configured under `params` in `config.yaml`, see the [README of the theme](themes/hugo-darktable-docs-theme/README.md). The logos in the header are part of the theme, those on the home page are in `content/` (`*.dark.*` is the version for the dark theme); the terms of the Lua logo are in the [README next to them](themes/hugo-darktable-docs-theme/assets/images/README.md).
+
+## Deployment
+
+On every push to the master branch a GitHub Action runs the build script in the deployment image, checks the links within the built site and publishes it to https://darktable-org.github.io/luadocs/. Pull requests run the same build and link check, and it also runs every night.

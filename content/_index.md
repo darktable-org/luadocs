@@ -4,10 +4,9 @@ id: darktable Lua documentation
 draft: false
 author: "people"
 ---
-| | |
-|---|---|
-|
-|![darktable logo](darktable-logo.png#w50)  | ![luaa](luaa.gif) |
+
+![darktable logo](darktable-logo.png#w100#nolink) ![Lua logo](Lua-Logo.svg#w100#nolink)
+{style="display: grid; grid-template-columns: 48% 10.64%; justify-content: space-between; align-items: center"}
 
 darktable is an open source photography workflow application and raw developer — a virtual lighttable and darkroom for photographers. It manages your digital negatives in a database, lets you view them through a zoomable lighttable and enables you to develop and enhance your raw images.
 
@@ -17,4 +16,4 @@ The source repository for this documentation may be found at <https://github.com
 
 darktables main docs can be found [here](https://docs.darktable.org/usermanual/development/en/) and contain a [shortend guide](https://darktable-org.github.io/dtdocs/en/lua/) for setup and scripting with lua.
 
-This documentation is released under the GPL 3.0 license.
+This documentation is released under the GPL 3.0 license, except for the [Lua](https://www.lua.org) logo: © 1998 Lua.org, graphic design by Alexandre Nakonechnyj, used under [its own terms](https://www.lua.org/images/).

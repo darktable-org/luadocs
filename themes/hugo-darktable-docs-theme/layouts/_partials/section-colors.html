@@ -1,0 +1,58 @@
+{{- /*
+  Color labels of the top-level sections.
+
+  The sections run once through the site's colors (params.colors), in
+  navigation order: the first one gets the first color, the last one the last
+  color, the ones in between are interpolated. With the colors of the darktable
+  logo that is red to magenta. A new section gets its color automatically.
+
+  Returns a map: section name -> (dict "color" "#rrggbb" "text" "#rrggbb")
+    color  the label itself
+    text   a dark shade of it that can be used for text
+
+  Call it with partialCached, once per language.
+*/ -}}
+{{- /* Colors to replace for the labels: color in params.colors -> color used here.
+       The labels sit on light gray, where the bright yellow of the darktable logo
+       is barely visible. They get a slightly deeper yellow from the same gradient
+       of the logo (#f7f10e to #c58907); the bar below the header keeps the bright one. */ -}}
+{{- $onGray := dict "#f7f10e" "#f2de0c" -}}
+{{- $colors := slice -}}
+{{- range site.Params.colors -}}
+  {{- $hex := lower . -}}
+  {{- $hex = index $onGray $hex | default $hex -}}
+  {{- if not (findRE `^#[0-9a-f]{6}$` $hex) -}}
+    {{- errorf "params.colors: %q is not a color of the form #rrggbb" . -}}
+  {{- end -}}
+  {{- $colors = $colors | append $hex -}}
+{{- end -}}
+{{- if lt (len $colors) 2 -}}
+  {{- errorf "params.colors: at least two colors are needed" -}}
+{{- end -}}
+{{- $sections := where site.Home.Pages "Kind" "section" -}}
+{{- $last := sub (len $sections) 1 -}}
+{{- $steps := sub (len $colors) 1 -}}
+{{- $result := dict -}}
+{{- range $i, $page := $sections -}}
+  {{- $t := 0.0 -}}
+  {{- if gt $last 0 -}}
+    {{- $t = mul (div (float $i) (float $last)) (float $steps) -}}
+  {{- end -}}
+  {{- $seg := int (math.Floor $t) -}}
+  {{- if ge $seg $steps -}}{{- $seg = sub $steps 1 -}}{{- end -}}
+  {{- $f := sub $t (float $seg) -}}
+  {{- $from := index $colors $seg -}}
+  {{- $to := index $colors (add $seg 1) -}}
+  {{- $color := "#" -}}{{- $text := "#" -}}
+  {{- range $c := seq 0 2 -}}
+    {{- /* red, green or blue of both colors, two hex digits each */ -}}
+    {{- $pos := add 1 (mul $c 2) -}}
+    {{- $fromC := int (printf "0x%s" (substr $from $pos 2)) -}}
+    {{- $toC := int (printf "0x%s" (substr $to $pos 2)) -}}
+    {{- $v := add (float $fromC) (mul (float (sub $toC $fromC)) $f) -}}
+    {{- $color = printf "%s%02x" $color (int (math.Round $v)) -}}
+    {{- $text = printf "%s%02x" $text (int (math.Round (mul $v 0.45))) -}}
+  {{- end -}}
+  {{- $result = merge $result (dict $page.Section (dict "color" $color "text" $text)) -}}
+{{- end -}}
+{{- return $result -}}
