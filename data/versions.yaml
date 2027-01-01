@@ -1,6 +1,6 @@
-# Versions offered in the version switcher (partials/switcher-version.html).
+# Versions offered in the version switcher, in this order.
 #
-# "path" is the version segment under /lua/; "label" is the text shown in the
-# menu. Order is kept as written.
-- { label: "Development (Master)", path: "development" }
-- { label: "Stable", path: "stable" }
+# Each entry is the version's path segment under /lua/. The names shown are in
+# the theme's i18n/ files.
+- development
+- stable
