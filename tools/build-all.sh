@@ -10,5 +10,5 @@ cd "$PROJECT_ROOT"
 #EPUB and PDF. The Lua documentation is English only and has no EPUB or PDF,
 #so only the HTML is built here.
 
-#build html site
+echo "=== Build HTML"
 ./tools/build-html.sh "$base_url"
