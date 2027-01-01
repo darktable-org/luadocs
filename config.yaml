@@ -1,4 +1,4 @@
-baseURL: https://docs.darktable.org/lua/development/
+baseURL: https://docs.darktable.org/lua/stable/
 locale: en-us
 title: darktable Lua documentation
 theme:
