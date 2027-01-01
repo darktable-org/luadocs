@@ -100,7 +100,7 @@ jobs:
             --include-fragments
             --index-files index.html
             --root-dir ${{ github.workspace }}/site
-            --exclude '/lua/(development|stable)/'
+            --exclude '/lua/'
             --exclude-path '/404\.html$'
             --no-progress
             'site/luadocs/**/*.html'
