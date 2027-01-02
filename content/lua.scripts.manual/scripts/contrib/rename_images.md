@@ -16,7 +16,8 @@ Rename an image or images according to a pattern built by
 the user.  It is possible to specify a different directory
 in the rename pattern, which will result in a move as well as
 a rename.  The database will be updated to reflect the new
-name/location of the image.
+name/location of the image.  If no file extension is provided
+the extension of the original image is used.
 
 ## Usage
 
