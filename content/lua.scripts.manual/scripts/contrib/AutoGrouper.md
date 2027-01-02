@@ -33,6 +33,9 @@ selected images, the other button performs grouping on the entire active collect
 
 ## Limitations
 
+If the group icon is active in lighttable and groups are collapsed, grouping on 
+collection will only group on the visible images.  In order to group on all images
+select all then group on selection.
 
 ## Author
 

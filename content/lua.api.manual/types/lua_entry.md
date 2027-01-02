@@ -8,7 +8,7 @@ author: "people"
 
 `dt_type`
 
-A widget in which the user can input text
+A widget in which the user can input text.  Auto completion is supported.
 
 Attributes:
 
@@ -61,3 +61,42 @@ Attributes:
 
 * [write](../attributes#write)
 
+# lua_entry.completion
+
+`table of strings`
+
+Possible completion values for the entry field
+
+Attributes:
+
+* [write](../attributes#write)
+
+# lua_entry.changed_callback
+```
+function(
+  widget : types.lua_widget
+)
+```
+A function to call when the text field changes \(character entered\)
+
+* **widget** - _[types.lua_widget](../types/lua_widget)_ - The widget that triggered the callback
+
+Attributes:
+
+* [write](../attributes#write)
+
+# lua_entry.activate_callback
+```
+function(
+  widget : types.lua_widget
+)
+```
+A function to call when a string is chosen from the completion values
+
+* **widget** - _[types.lua_widget](../types/lua_widget)_ - The widget that triggered the callback
+
+Attributes:
+
+* [write](../attributes#write)
+
+A complete example of entry completion is in the [entry_widget_completion_example.lua](../../../lua.scripts.manual/scripts/examples/entry_widget_completion_example.md) script

@@ -19,6 +19,8 @@ To display just the group in lighttable select (or hover over) a member of a gro
 and use the shortcut or the action button to toggle the view to just the group.  Using
 the button or shortcut again will return to the full lighttable view.
 
+If the group icon is active \(all groups are collapsed\) the group is expanded when only the group is displayed.
+
 ## Usage
 
 * start the script from script_manager or require it in the user luarc file
